@@ -1,0 +1,182 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #494c4e;
+}
+
+
+/* Wave background */
+.wave-bg {
+  position: fixed; /* se queda pegado al fondo */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* detrás de TODO */
+  overflow: hidden;
+}
+
+.wave-bg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wave-bg path {
+  fill: #d1cfcf; /* color del wave */
+}
+
+
+/* Contenedor principal */
+.container {
+  display: flex;
+  height: calc(
+    100vh - 60px
+  ); /* altura de la pantalla menos 30px arriba y abajo */
+  width: calc(100vw - 60px); /* ancho de la pantalla menos 30px a cada lado */
+  margin: 30px; /* margen superior, inferior, izquierdo y derecho */
+  justify-content: center; /* centra horizontalmente los contenedores */
+  align-items: center; /* centra verticalmente */
+  gap: 0; /* eliminamos el espacio entre contenedores */
+}
+
+/* Mitad izquierda: login */
+.left-container {
+  flex: 1;
+  display: flex;
+  height: 95%;
+  flex-direction: column; /* apilar h2, inputs y botón */
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #797575;
+  border-radius: 12px 0px 0px 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Mitad derecha */
+.right-container {
+  flex: 1;
+  height: 95%;
+  border: 1px solid #797575;
+  border-radius: 0px 12px 12px 0px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.right-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0px 12px 12px 0px;
+}
+
+/* Inputs */
+.left-container input {
+  width: 100%;
+  padding: 6px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.left-container label {
+  display: block; /* hace que esté arriba */
+  margin-top: 2vh;
+  color: #202020;
+  font-size: 2vh;
+  font-weight: bold;
+}
+
+/* Botones */
+.left-container button {
+  width: 100%;
+  padding: 6px;
+  margin-top: 12px;
+  background-color: #494c4e;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    transform 0.2s;
+}
+
+.left-container button:hover {
+  background-color: #494c4e;
+  transform: translateY(-2px);
+}
+
+#error {
+  color: red;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* href de iniciar sesion */
+.sesion-container {
+  display: flex;
+  margin: 6vh 0px 4vh 0px;
+  align-items: center;
+  gap: 8vh;
+}
+
+.sesion-item img {
+  display: block; /* elimina baseline inline */
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+.sesion-item {
+  display: flex;
+  align-items: center; /* 🔥 clave para alinearlos */
+  padding: 12px;
+}
+.sesion-item a {
+  display: flex; /* convierte el texto en flex */
+  align-items: center; /* centra el texto verticalmente */
+  line-height: 1; /* elimina espacio extra */
+  text-decoration: none;
+  color: #494c4e;
+  font-size: 2vh;
+  font-weight: bold;
+}
+
+.no-account {
+  color: #111111;
+  font-size: 2vh;
+  font-weight: bold;
+}
+.no-account a {
+  text-decoration: none;
+  color: rgb(56, 117, 209);
+  font-size: 2vh;
+  font-weight: bold;
+}
+/* Responsivo */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto; /* para que no se corte en móvil */
+    width: calc(100vw - 60px);
+  }
+  .left-container,
+  .right-container {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+}
